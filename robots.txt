@@ -1,0 +1,3 @@
+# Preview: noindex is present in every HTML page.
+User-agent: *
+Disallow:
