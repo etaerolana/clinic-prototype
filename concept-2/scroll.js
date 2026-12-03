@@ -1,52 +1,53 @@
-const screenImage=document.querySelector('img')
-const mobile=matchMedia('(max-aspect-ratio: 1/1)')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const cache=new Map()
-let desired=0,shown=-1,active=0,queue=[]
+(()=>{
+const face=document.querySelector('#face'),hero=document.querySelector('main'),story=document.querySelector('.story'),copy=hero.querySelector('.copy'),button=copy.querySelector('.btn'),meter=hero.querySelector('.meter'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const frames=new Map(),ready=new Set()
+let w,h,range,shown=0,goal=0,playing=0,prev=0,last=0,direction=1,active=0,queue=[],id=0
+function tick(){if(!id)id=requestAnimationFrame(paint)}
 function load(){
- while(active<4 && queue.length){
-  const index=queue.shift()
-  if(cache.has(index))continue
-  const frame=new Image()
-  cache.set(index,frame)
-  active++
-  frame.src='wide/'+index+'.webp?v=2'
-  frame.decode().then(()=>{
-   if(cache.get(index)!==frame)return
-   if(shown===-1 || Math.abs(index-desired)<Math.abs(shown-desired)){
-    screenImage.src=frame.src
-    shown=index
-   }
-  }).catch(()=>{if(cache.get(index)===frame)cache.delete(index)}).finally(()=>{active--;load()})
+ while(active<3&&queue.length){
+  const n=queue.shift()
+  if(frames.has(n))continue
+  const im=new Image();frames.set(n,im);active++
+  im.src='wide/'+n+'.webp?v=2'
+  im.decode().then(()=>{if(frames.get(n)===im){ready.add(n);tick()}}).catch(()=>frames.delete(n)).finally(()=>{active--;load()})
  }
 }
-let playing=false,raf
-function update(progress){
- desired=typeof progress==='number'?Math.round(progress*96):reduced.matches?0:Math.round(96*Math.max(0,Math.min(1,scrollY/Math.max(1,document.querySelector('.story').offsetHeight-innerHeight))))
- for(const k of cache.keys())if(Math.abs(k-desired)>12)cache.delete(k)
- queue=[desired]
- if(!reduced.matches)for(let d=1;d<=10;d++){
-  if(desired+d<=96)queue.push(desired+d)
-  if(desired>=d)queue.push(desired-d)
- }
- const ready=cache.get(desired)
- if(shown!==desired && ready?.naturalWidth){screenImage.src=ready.src;shown=desired}
+function schedule(n){
+ for(const k of frames.keys())if(Math.abs(k-n)>6){frames.delete(k);ready.delete(k)}
+ queue=[n]
+ if(!reduce.matches)for(const d of [1,2,-1,3,4,-2,5]){const k=n+direction*d;if(k>=0&&k<=96)queue.push(k)}
  load()
 }
-function reset(){cache.clear();shown=-1;update()}
-mobile.onchange=reset
-reduced.onchange=reset
-function render(){update();document.documentElement.style.setProperty('--progress',desired/96)}
-addEventListener('scroll',render,{passive:true});addEventListener('resize',render);render()
-function fit(){document.documentElement.style.setProperty('--copy-end',document.querySelector('.copy').getBoundingClientRect().bottom-document.querySelector('main').getBoundingClientRect().top+'px')}
-new ResizeObserver(fit).observe(document.querySelector('.copy'));addEventListener('resize',fit);fit()
-function pan(){
-let f=desired/96,t=Math.min(1,f*1.35),w=innerWidth/innerHeight/1.79;
-let x=Math.max(0,(.515-.80*w)/(1-w)),y=(.68-.5*w)/(1-w)
-document.documentElement.style.setProperty('--pan',100*(x+(y-x)*t*t*(3-2*t))+'%')
-document.querySelector("main .copy").inert=mobile.matches&&f>=.25;document.body.classList.toggle("scrolled",scrollY>32);
-document.documentElement.style.setProperty('--alpha',Math.max(0,1-f*4))
-document.documentElement.style.setProperty('--ha',Math.max(0,1-f*3))
+function paint(time){
+ id=0
+ const dt=Math.min(40,time-last||16);last=time
+ const pos=reduce.matches?0:Math.max(0,Math.min(1,scrollY/range))
+ if(goal!==pos){direction=pos>goal?1:-1;goal=pos}
+ playing+=(goal-playing)*(1-Math.exp(-dt/56))
+ if(Math.abs(goal-playing)<.0004)playing=goal
+ const n=Math.round(playing*96)
+ if(n!==prev||!frames.size){prev=n;schedule(n)}
+ let best=shown
+ for(const k of ready)if(Math.abs(k-n)<Math.abs(best-n)&&((n>shown&&k<=n)||(n<shown&&k>=n)))best=k
+ if(best!==shown){face.src=frames.get(best).src;shown=best}
+ if(w<=h){
+ const t=Math.min(1,playing*1.35),iw=h*1.79,start=Math.max(0,.515*iw-.80*w),end=.68*iw-.5*w
+ face.style.setProperty('--offset',-(start+(end-start)*t*t*(3-2*t))+'px')
+ copy.style.setProperty('--alpha',Math.max(0,1-playing*4))
+ if(!document.querySelector('#menuBox').open)copy.inert=playing>=.25
+ }else{face.style.setProperty('--crop',Math.max(1,Math.min(1.14,w/h/1.79*1.16)+.08*playing))}
+ meter.style.setProperty('--progress',playing)
+ document.body.classList.toggle('scrolled',scrollY>32)
+ if(playing!==goal)tick()
 }
-addEventListener('scroll',pan);addEventListener('resize',pan);pan()
-function meterX(){document.documentElement.style.setProperty("--button-x",document.querySelector(".actions .btn").getBoundingClientRect().left+"px")}new ResizeObserver(meterX).observe(document.querySelector(".actions .btn"));addEventListener("resize",meterX);meterX()
+function fit(){
+ w=hero.clientWidth;h=hero.clientHeight;range=Math.max(1,story.offsetHeight-h)
+ face.style.setProperty('--frame-w',h*1.79+'px')
+ meter.style.setProperty('--copy-end',copy.offsetTop+copy.offsetHeight+'px')
+ meter.style.setProperty('--button-x',button.getBoundingClientRect().left+'px')
+ copy.inert=w<=h&&playing>=.25
+ tick()
+}
+const observer=new ResizeObserver(fit);[story,hero,copy,button].forEach(el=>observer.observe(el))
+addEventListener('scroll',tick,{passive:true});reduce.onchange=fit;fit()
+})()
