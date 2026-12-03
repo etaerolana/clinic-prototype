@@ -30,11 +30,6 @@ function anchoredLines(){
  }
  svg.children[0].setAttribute('d',xs.map(u=>'M'+u+' 0V'+h).join(' '))
  svg.children[1].setAttribute('d',lines.join(' '))
- if(location.search.includes('axes')){
- let marks=''
- for(const u of xs)for(const y of levels)for(const z of levels)if(z>y&&Math.abs(z-y-2*Math.abs(u-x)*m)<.1&&(y+z)/2<h)marks+='<circle cx="'+u+'" cy="'+(y+z)/2+'" r="5" fill="white"/>'
- let g=svg.querySelector('g');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');svg.append(g)}g.innerHTML=marks
- }
  if(w>1100){
  const intro=document.querySelector('.intro'),left=intro.querySelector('svg'),bend=document.querySelector('.bend'),H=intro.offsetHeight,W=intro.offsetWidth,d=H*m/2
  left.setAttribute('viewBox','0 0 '+W+' '+H)
