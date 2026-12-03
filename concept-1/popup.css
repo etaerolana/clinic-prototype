@@ -43,9 +43,9 @@ dialog form :is(input:not([type=file],[type=checkbox]),select,textarea):focus{bo
 .lower main h1{font-size:min(6.1vw,68px);margin:13px 0 16px}
 .lower main section label{font-size:13px}
 .lower main section p{font-size:16px;max-width:min(575px,90%);margin-bottom:24px}
-.lower main footer .cta{min-height:54px;height:54px;padding-inline:28px;font-size:15px}
+.lower main footer .cta{width:auto;height:auto;min-height:var(--cta-h)}
 .lower main>svg{mask-image:linear-gradient(#0003,#000 175px),radial-gradient(ellipse 36% 27% at 50% 68%,#0002,#0005 60%,#000 100%)}
-@media(max-width:620px){.lower main h1{font-size:8.9vw}.lower main section label{font-size:10px}.lower main footer .cta{width:auto;height:50px;min-height:50px}.lower main section .photo{width:88px}}
+@media(max-width:620px){.lower main h1{font-size:8.9vw}.lower main section label{font-size:10px}.lower main footer .cta{width:auto;height:auto;min-height:var(--cta-h)}.lower main section .photo{width:88px}}
 @media(max-height:680px){.lower main section{padding-top:8px}.lower main section .photo{width:78px;margin-bottom:14px}}
 dialog .pair{align-items:start;min-width:0}dialog .pair label{min-width:0}
 dialog .validation{color:#b42332;font:13px/1.35 Onest;letter-spacing:0;text-align:left}
