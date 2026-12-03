@@ -102,46 +102,11 @@ function anchoredLines() {
   if (!hero) return;
   const grid = hero.querySelector(":scope > svg"),
     motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const layers = [
-    [".photo", -0.19, 0.1],
-    ["label", -0.065, 0.04],
-    ["h1", -0.065, 0],
-    ["p", 0.015, 0],
-    ["footer", 0.055, -0.025],
-  ].map(([s, y, z]) => [hero.querySelector("section " + s), y, z]);
-  let height = 0,
-    raf = 0;
-  function draw() {
-    raf = 0;
-    const distance = Math.min(height, Math.max(0, scrollY)),
-      t = distance / height;
-    for (const [el, speed, zoom] of layers)
-      el.style.transform =
-        "translate3d(0," +
-        distance * speed +
-        "px,0) scale(" +
-        (1 + zoom * t) +
-        ")";
-  }
-  function move() {
-    if (!raf && !motion.matches) raf = requestAnimationFrame(draw);
-  }
   function fit() {
-    height = Math.max(1, hero.clientHeight);
-    if (motion.matches) {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      grid.style.removeProperty("position");
-      grid.style.removeProperty("height");
-      for (const [el] of layers) el.style.removeProperty("transform");
-      return;
-    }
-    grid.style.position = "fixed";
-    grid.style.height = height + "px";
-    move();
+    grid.style.position = motion.matches ? "" : "fixed";
+    grid.style.height = motion.matches ? "" : hero.clientHeight + "px";
   }
   new ResizeObserver(fit).observe(hero);
-  addEventListener("scroll", move, { passive: true });
   motion.addEventListener("change", fit);
   fit();
 })();
