@@ -1,7 +1,7 @@
 :root{--bar:84px;--rule:1px dashed #15161945}
 body main#top{isolation:auto;background:none;padding-top:var(--bar)}
 body main#top>svg{background:var(--blue);z-index:0;opacity:1;pointer-events:none}
-body main#top>svg path{stroke:#ffffff54}
+body main#top>svg path{stroke:#565EC1}
 body main#top section{z-index:1}
 #bar,#catalog,#drawer{position:fixed;z-index:12;top:0;left:0;color:white;--ink:var(--black);text-shadow:none}
 #bar{height:var(--bar);width:100%;display:flex;align-items:center;transition:background-color .32s var(--curve),color .32s var(--curve);gap:14px}

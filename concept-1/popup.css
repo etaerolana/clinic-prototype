@@ -72,8 +72,8 @@ body.anchored main>svg{opacity:1}
 body.anchored main>svg path{stroke-width:1.15}
 body.anchored:not([data-study]) main>svg path:first-child{opacity:.24}
 body.anchored:not([data-study]) main>svg path:last-child{opacity:.46}
-body.anchored main>svg{mask:none;opacity:.33}
-body.anchored main>svg path{stroke:white;stroke-width:1.1;stroke-dasharray:4 4;opacity:1!important}
+body.anchored main>svg{mask:none;opacity:1}
+body.anchored main>svg path{stroke:#565EC1;stroke-width:1.1;stroke-dasharray:4 4;opacity:1!important}
 main :is(header,h1,label,p){text-shadow:0 0 2px var(--blue),0 0 4px var(--blue),0 0 6px var(--blue),0 0 8px var(--blue)}
 main header a.menu{text-shadow:none}
 main :is(h1,label,p,header strong,nav a){-webkit-text-stroke:5px var(--blue);paint-order:stroke fill;text-shadow:none}
