@@ -1,96 +1,544 @@
-dialog{border:0;padding:42px 48px 30px;width:min(590px,94vw);max-width:none;max-height:94dvh;background:white;color:#151619;position:fixed;margin:auto}
-dialog::backdrop{background:rgba(10,12,48,.54)}
-body:has(dialog[open]){overflow:hidden}
-dialog[open]{animation:enter .42s var(--ease)}
-dialog h2{text-align:left;font:32px/1.04 Russo;letter-spacing:-.025em;margin:0 0 26px}
-dialog .close{position:absolute;right:20px;top:20px;color:var(--blue);background:transparent;border:0;font:32px Onest;width:44px;height:44px;cursor:pointer}
-dialog form,dialog label{display:grid;gap:7px}
-body.v3 dialog label{font:14px Onest;letter-spacing:0;text-transform:none}
-dialog form{gap:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-dialog input,dialog select,dialog textarea{font:16px Onest;color:var(--black);background:white;border:1px solid #15161929;border-radius:8px;padding:12px;width:100%;min-width:0}
-dialog textarea{resize:vertical}
-dialog :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-dialog .agree,dialog .attach{display:flex;align-items:center;cursor:pointer;gap:10px}
-dialog .agree{border-top:1px dashed #15161955;padding-top:18px}
-dialog .agree input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
-dialog .attach{color:var(--blue);position:relative;width:fit-content}
-.attach input{position:absolute;inset:0;opacity:0;cursor:pointer}.attach:focus-within{color:var(--black)}
-dialog output{font:12px Onest;text-align:center}
-@media(max-width:580px){dialog{padding:30px 20px 20px}.pair{grid-template-columns:1fr}dialog h2{font-size:24px}dialog .close{top:10px;right:8px}}
-.lower main section{margin:auto 0 0;padding-bottom:clamp(40px,10vh,115px)}
-.lower main>svg{mask-image:linear-gradient(#0003,#000 180px),radial-gradient(ellipse 35% 32% at 50% 68%,#0002,#0006 55%,#000 100%)}
-@keyframes riseLines{from{clip-path:circle(0% at 50% 100%);opacity:0}to{clip-path:circle(145% at 50% 100%)}}
-.lower main>svg path{animation-name:riseLines}
-@media(max-height:680px){.lower main section{padding-bottom:24px}}
-dialog #request:focus{outline:none}
-dialog .close{display:grid;place-items:center;font-size:0;border:0;box-shadow:none;border-radius:50%}
-dialog .close:before,dialog .close:after{content:"";position:absolute;width:21px;height:2px;background:currentColor;transform:rotate(45deg)}
-dialog .close:after{transform:rotate(-45deg)}
-dialog .close:hover{color:var(--black)}
-dialog .close:focus-visible{outline:none;background:var(--blue);color:white}
-dialog input::placeholder,dialog textarea::placeholder{color:var(--black);opacity:.72}
-dialog form :is(input:not([type=file]),select,textarea):focus-visible{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
-dialog::backdrop{background:rgba(10,12,48,.66)}
-dialog,dialog form :is(input:not([type=checkbox]),select,textarea){border-radius:0}
-dialog form select{appearance:none;-webkit-appearance:none;padding-right:46px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2L8 8L14 2' fill='none' stroke='%23151619' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 17px center;background-size:14px 9px}
-dialog form :is(input:not([type=checkbox]),select,textarea){padding-left:16px}
-dialog form textarea{resize:none}
-dialog{border-radius:16px}
-dialog form :is(input:not([type=checkbox]),select,textarea){border-radius:9px;transition:border-color .22s ease-out}
-dialog form :is(input:not([type=file],[type=checkbox]),select,textarea):focus{border-color:var(--blue);outline:none;box-shadow:none}
-.lower main section{padding-bottom:8dvh}
-.lower main section .photo{width:clamp(92px,13vh,116px);margin-bottom:20px}
-.lower main h1{font-size:min(6.1vw,68px);margin:13px 0 16px}
-.lower main section label{font-size:13px}
-.lower main section p{font-size:16px;max-width:min(575px,90%);margin-bottom:24px}
-.lower main footer .cta{width:auto;height:auto;min-height:var(--cta-h)}
-.lower main>svg{mask-image:linear-gradient(#0003,#000 175px),radial-gradient(ellipse 36% 27% at 50% 68%,#0002,#0005 60%,#000 100%)}
-@media(max-width:620px){.lower main h1{font-size:8.9vw}.lower main section label{font-size:10px}.lower main footer .cta{width:auto;height:auto;min-height:var(--cta-h)}.lower main section .photo{width:88px}}
-@media(max-height:680px){.lower main section{padding-top:8px}.lower main section .photo{width:78px;margin-bottom:14px}}
-dialog .pair{align-items:start;min-width:0}dialog .pair label{min-width:0}
-dialog .validation{color:#b42332;font:13px/1.35 Onest;letter-spacing:0;text-align:left}
-dialog .validation:empty{display:none}
-.agree+.validation:not(:empty){margin-top:-10px;margin-left:28px}
-dialog form .pair input[aria-invalid=true],dialog form .pair input[aria-invalid=true]:focus{border-color:#b42332;background:#fff7f7}
-dialog .agree input[aria-invalid=true]{outline:1px solid #b42332;outline-offset:0}
-dialog .agree input[aria-invalid=true]:focus-visible{outline-offset:2px}
-body.anchored main section .photo{margin-bottom:30px}
-body.anchored main>svg{mask-image:linear-gradient(#0003,#000 160px)}
-.anchored main>svg path:last-child{opacity:.84}
-dialog [hidden]{display:none!important}
-.result{text-align:center;padding:20px 0 6px}
-dialog .result h2{text-align:center;margin:24px auto 14px;font-size:clamp(23px,4vw,32px)}
-.result p{font:16px/1.5 Onest;margin:0 auto 26px;max-width:36ch;color:#151619}
-.result .mark{display:grid;place-items:center;margin:auto;width:62px;height:62px;border-radius:50%;background:var(--blue);color:white;font:32px Onest}
-.result[data-result=error] .mark{background:#b42332}
-.result .back{display:block;background:none;border:none;color:var(--blue);font:15px Onest;cursor:pointer;margin:16px auto 0;padding:6px}
-.result output{display:block;margin-top:20px}
-dialog .result:focus{outline:none}
-body.anchored:not([data-study]) main>svg path:last-child{opacity:.66}body.anchored:not([data-study]) main>svg path:first-child{opacity:.42}
-.lower main section{padding-bottom:13dvh}
-body.anchored main>svg{opacity:1}
-body.anchored main>svg path{stroke-width:1.15}
-body.anchored:not([data-study]) main>svg path:first-child{opacity:.24}
-body.anchored:not([data-study]) main>svg path:last-child{opacity:.46}
-body.anchored main>svg{mask:none;opacity:1}
-body.anchored main>svg path{stroke:#565EC1;stroke-width:1.1;stroke-dasharray:4 4;opacity:1!important}
-main :is(header,h1,label,p){text-shadow:0 0 2px var(--blue),0 0 4px var(--blue),0 0 6px var(--blue),0 0 8px var(--blue)}
-main header a.menu{text-shadow:none}
-main :is(h1,label,p,header strong,nav a){-webkit-text-stroke:5px var(--blue);paint-order:stroke fill;text-shadow:none}
-@media(min-width:1101px){
-body.b{--edge:4.166666667vw}
-body.b main header{padding-inline:var(--edge)}
-body.b aside#areas{padding-inline:var(--edge);grid-template-columns:1fr 2fr}
-body.b aside#areas .grid .bend{width:14%;left:43.84%}
-body.b aside#areas .intro svg{inset:0;width:100%;height:100%}
+dialog {
+  border: 0;
+  padding: 42px 48px 30px;
+  width: min(590px, 94vw);
+  max-width: none;
+  max-height: 94dvh;
+  background: white;
+  color: #151619;
+  position: fixed;
+  margin: auto;
 }
-dialog form :is(input:not([type=file],[type=checkbox]),select,textarea):focus{border-color:#030ea366;outline:none;background-color:#030ea304}
-dialog form .pair input[aria-invalid=true]:focus{border-color:#b42332;background:#fff7f7}
-dialog .close:before,dialog .close:after{width:17px;height:2.6px;border-radius:2px}
-body :is(a,button,input,textarea,select,.attach):focus-visible,dialog .agree input[aria-invalid=true]{outline:none!important;box-shadow:none}
-dialog .attach:has(input:focus-visible){color:var(--black);font-weight:600}
-dialog .agree input[aria-invalid=true]{accent-color:#b42332}
-dialog .agree:has(input:focus-visible),dialog .back:focus-visible{color:var(--blue);text-decoration:underline}
-body :is(a,button):focus-visible{filter:brightness(.8)}
-dialog .close,dialog .close:hover,dialog .close:focus-visible{color:#000;background:transparent}
-dialog .close:focus-visible{background:#1516190c}
+dialog::backdrop {
+  background: rgba(10, 12, 48, 0.54);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog[open] {
+  animation: enter 0.42s var(--ease);
+}
+dialog h2 {
+  text-align: left;
+  font: 32px/1.04 Russo;
+  letter-spacing: -0.025em;
+  margin: 0 0 26px;
+}
+dialog .close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  font: 32px Onest;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+dialog form,
+dialog label {
+  display: grid;
+  gap: 7px;
+}
+body.v3 dialog label {
+  font: 14px Onest;
+  letter-spacing: 0;
+  text-transform: none;
+}
+dialog form {
+  gap: 16px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+dialog input,
+dialog select,
+dialog textarea {
+  font: 16px Onest;
+  color: var(--black);
+  background: white;
+  border: 1px solid #15161929;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+}
+dialog textarea {
+  resize: vertical;
+}
+dialog :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+dialog .agree,
+dialog .attach {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+dialog .agree {
+  border-top: 1px dashed #15161955;
+  padding-top: 18px;
+}
+dialog .agree input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+dialog .attach {
+  color: var(--blue);
+  position: relative;
+  width: fit-content;
+}
+.attach input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.attach:focus-within {
+  color: var(--black);
+}
+dialog output {
+  font: 12px Onest;
+  text-align: center;
+}
+@media (max-width: 580px) {
+  dialog {
+    padding: 30px 20px 20px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  dialog h2 {
+    font-size: 24px;
+  }
+  dialog .close {
+    top: 10px;
+    right: 8px;
+  }
+}
+.lower main section {
+  margin: auto 0 0;
+  padding-bottom: clamp(40px, 10vh, 115px);
+}
+.lower main > svg {
+  mask-image:
+    linear-gradient(#0003, #000 180px),
+    radial-gradient(ellipse 35% 32% at 50% 68%, #0002, #0006 55%, #000 100%);
+}
+@keyframes riseLines {
+  from {
+    clip-path: circle(0% at 50% 100%);
+    opacity: 0;
+  }
+  to {
+    clip-path: circle(145% at 50% 100%);
+  }
+}
+.lower main > svg path {
+  animation-name: riseLines;
+}
+@media (max-height: 680px) {
+  .lower main section {
+    padding-bottom: 24px;
+  }
+}
+dialog #request:focus {
+  outline: none;
+}
+dialog .close {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 50%;
+}
+dialog .close:before,
+dialog .close:after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+dialog .close:after {
+  transform: rotate(-45deg);
+}
+dialog .close:hover {
+  color: var(--black);
+}
+dialog .close:focus-visible {
+  outline: none;
+  background: var(--blue);
+  color: white;
+}
+dialog input::placeholder,
+dialog textarea::placeholder {
+  color: var(--black);
+  opacity: 0.72;
+}
+dialog form :is(input:not([type="file"]), select, textarea):focus-visible {
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+dialog::backdrop {
+  background: rgba(10, 12, 48, 0.66);
+}
+dialog,
+dialog form :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 0;
+}
+dialog form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 46px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2L8 8L14 2' fill='none' stroke='%23151619' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 17px center;
+  background-size: 14px 9px;
+}
+dialog form :is(input:not([type="checkbox"]), select, textarea) {
+  padding-left: 16px;
+}
+dialog form textarea {
+  resize: none;
+}
+dialog {
+  border-radius: 16px;
+}
+dialog form :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 9px;
+  transition: border-color 0.22s ease-out;
+}
+dialog
+  form
+  :is(input:not([type="file"], [type="checkbox"]), select, textarea):focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: none;
+}
+.lower main section {
+  padding-bottom: 8dvh;
+}
+.lower main section .photo {
+  width: clamp(92px, 13vh, 116px);
+  margin-bottom: 20px;
+}
+.lower main h1 {
+  font-size: min(6.1vw, 68px);
+  margin: 13px 0 16px;
+}
+.lower main section label {
+  font-size: 13px;
+}
+.lower main section p {
+  font-size: 16px;
+  max-width: min(575px, 90%);
+  margin-bottom: 24px;
+}
+.lower main footer .cta {
+  width: auto;
+  height: auto;
+  min-height: var(--cta-h);
+}
+.lower main > svg {
+  mask-image:
+    linear-gradient(#0003, #000 175px),
+    radial-gradient(ellipse 36% 27% at 50% 68%, #0002, #0005 60%, #000 100%);
+}
+@media (max-width: 620px) {
+  .lower main h1 {
+    font-size: 8.9vw;
+  }
+  .lower main section label {
+    font-size: 10px;
+  }
+  .lower main footer .cta {
+    width: auto;
+    height: auto;
+    min-height: var(--cta-h);
+  }
+  .lower main section .photo {
+    width: 88px;
+  }
+}
+@media (max-height: 680px) {
+  .lower main section {
+    padding-top: 8px;
+  }
+  .lower main section .photo {
+    width: 78px;
+    margin-bottom: 14px;
+  }
+}
+dialog .pair {
+  align-items: start;
+  min-width: 0;
+}
+dialog .pair label {
+  min-width: 0;
+}
+dialog .validation {
+  color: #b42332;
+  font: 13px/1.35 Onest;
+  letter-spacing: 0;
+  text-align: left;
+}
+dialog .validation:empty {
+  display: none;
+}
+.agree + .validation:not(:empty) {
+  margin-top: -10px;
+  margin-left: 28px;
+}
+dialog form .pair input[aria-invalid="true"],
+dialog form .pair input[aria-invalid="true"]:focus {
+  border-color: #b42332;
+  background: #fff7f7;
+}
+dialog .agree input[aria-invalid="true"] {
+  outline: 1px solid #b42332;
+  outline-offset: 0;
+}
+dialog .agree input[aria-invalid="true"]:focus-visible {
+  outline-offset: 2px;
+}
+body.anchored main section .photo {
+  margin-bottom: 30px;
+}
+body.anchored main > svg {
+  mask-image: linear-gradient(#0003, #000 160px);
+}
+.anchored main > svg path:last-child {
+  opacity: 0.84;
+}
+dialog [hidden] {
+  display: none !important;
+}
+.result {
+  text-align: center;
+  padding: 20px 0 6px;
+}
+dialog .result h2 {
+  text-align: center;
+  margin: 24px auto 14px;
+  font-size: clamp(23px, 4vw, 32px);
+}
+.result p {
+  font: 16px/1.5 Onest;
+  margin: 0 auto 26px;
+  max-width: 36ch;
+  color: #151619;
+}
+.result .mark {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font: 32px Onest;
+}
+.result[data-result="error"] .mark {
+  background: #b42332;
+}
+.result .back {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--blue);
+  font: 15px Onest;
+  cursor: pointer;
+  margin: 16px auto 0;
+  padding: 6px;
+}
+.result output {
+  display: block;
+  margin-top: 20px;
+}
+dialog .result:focus {
+  outline: none;
+}
+body.anchored:not([data-study]) main > svg path:last-child {
+  opacity: 0.66;
+}
+body.anchored:not([data-study]) main > svg path:first-child {
+  opacity: 0.42;
+}
+.lower main section {
+  padding-bottom: 13dvh;
+}
+body.anchored main > svg {
+  opacity: 1;
+}
+body.anchored main > svg path {
+  stroke-width: 1.15;
+}
+body.anchored:not([data-study]) main > svg path:first-child {
+  opacity: 0.24;
+}
+body.anchored:not([data-study]) main > svg path:last-child {
+  opacity: 0.46;
+}
+body.anchored main > svg {
+  mask: none;
+  opacity: 1;
+}
+body.anchored main > svg path {
+  stroke: #565ec1;
+  stroke-width: 1.1;
+  stroke-dasharray: 4 4;
+  opacity: 1 !important;
+}
+main :is(header, h1, label, p) {
+  text-shadow:
+    0 0 2px var(--blue),
+    0 0 4px var(--blue),
+    0 0 6px var(--blue),
+    0 0 8px var(--blue);
+}
+main header a.menu {
+  text-shadow: none;
+}
+main :is(h1, label, p, header strong, nav a) {
+  -webkit-text-stroke: 5px var(--blue);
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+@media (min-width: 1101px) {
+  body.b {
+    --edge: 4.166666667vw;
+  }
+  body.b main header {
+    padding-inline: var(--edge);
+  }
+  body.b aside#areas {
+    padding-inline: var(--edge);
+    grid-template-columns: 1fr 2fr;
+  }
+  body.b aside#areas .grid .bend {
+    width: 14%;
+    left: 43.84%;
+  }
+  body.b aside#areas .intro svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+dialog
+  form
+  :is(input:not([type="file"], [type="checkbox"]), select, textarea):focus {
+  border-color: #030ea366;
+  outline: none;
+  background-color: #030ea304;
+}
+dialog form .pair input[aria-invalid="true"]:focus {
+  border-color: #b42332;
+  background: #fff7f7;
+}
+dialog .close:before,
+dialog .close:after {
+  width: 17px;
+  height: 2.6px;
+  border-radius: 2px;
+}
+body :is(a, button, input, textarea, select, .attach):focus-visible,
+dialog .agree input[aria-invalid="true"] {
+  outline: none !important;
+  box-shadow: none;
+}
+dialog .attach:has(input:focus-visible) {
+  color: var(--black);
+  font-weight: 600;
+}
+dialog .agree input[aria-invalid="true"] {
+  accent-color: #b42332;
+}
+dialog .agree:has(input:focus-visible),
+dialog .back:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+}
+body :is(a, button):focus-visible {
+  filter: brightness(0.8);
+}
+dialog .close,
+dialog .close:hover,
+dialog .close:focus-visible {
+  color: #000;
+  background: transparent;
+}
+dialog .close:focus-visible {
+  background: #1516190c;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog[open] {
+  animation: panel-in 0.52s cubic-bezier(0.18, 0.8, 0.25, 1) backwards;
+}
+dialog[open]::backdrop {
+  animation: veil-in 0.4s ease-out;
+}
+dialog[open] #request,
+dialog[open] form > label,
+dialog[open] form > .submit {
+  animation: field-in 0.42s cubic-bezier(0.2, 0.72, 0.22, 1) var(--delay, 65ms)
+    backwards;
+}
+dialog form > label {
+  --delay: 105ms;
+}
+dialog form > label:nth-of-type(n + 3) {
+  --delay: 145ms;
+}
+dialog form > label:nth-of-type(n + 5),
+dialog form > .submit {
+  --delay: 185ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open],
+  dialog[open]::backdrop,
+  dialog[open] #request,
+  dialog[open] form > label,
+  dialog[open] form > .submit {
+    animation: none;
+  }
+}

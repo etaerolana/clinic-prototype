@@ -5,6 +5,6 @@
 const frame=document.querySelector('iframe')
 function show(){let key=location.hash.slice(1)||'layout';if(key==='geometry')key='system'
 for(const a of document.links){if(a.hash==='#'+key){a.setAttribute('aria-current','page');frame.title=a.textContent}else a.removeAttribute('aria-current')}
-frame.contentWindow.location.replace(key==='layout'?'layout.html'+location.search:'guide.html?view='+key+(location.hash==='#geometry'?'#geometry':''))}
+frame.contentWindow.location.replace(key==='layout'?'layout.html?v=shots14&'+location.search.slice(1):'guide.html?v=shots14&view='+key+(location.hash==='#geometry'?'#geometry':''))}
 onhashchange=show;show()
 </script></html>
