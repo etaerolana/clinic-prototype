@@ -73,3 +73,5 @@ main header .logo{margin-right:auto}
 main #face{width:var(--frame-w,100%);max-width:none;right:auto;left:0;object-position:left center;transform:translate3d(var(--offset,0px),0,0);will-change:transform}
 body.scrolled main header{padding-top:16px;padding-bottom:8px}
 }
+body main header{transition:opacity .28s ease,transform .38s cubic-bezier(.22,.61,.36,1),background-color .25s ease,padding .28s ease}
+body.turning:not(:has(#menuBox[open])) main header:not(:focus-within){opacity:0;transform:translateY(-100%);pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .32s ease,visibility 0s .32s}
