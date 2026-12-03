@@ -1,0 +1,20 @@
+:root{--blue:#030ea3;--black:#151619;--white:#fff;--edge:clamp(24px,4.2vw,96px);--gap:24px;--curve:cubic-bezier(.22,.68,.18,1);--b:var(--blue);--w:var(--white);--g:var(--black)}
+.menu{--bg:transparent;--fg:var(--white);--over:var(--white);--ink-over:var(--blue);--stroke:#ffffff8f}
+.light{--bg:var(--white);--fg:var(--blue);--over:var(--black);--ink-over:var(--white)}
+.dark{--bg:var(--black);--fg:var(--white);--over:var(--blue);--ink-over:var(--white)}
+body .cta{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;min-height:58px;padding:0 32px;border-radius:999px;border:1px solid var(--stroke,transparent);background:var(--bg);color:var(--fg);font:16px Onest;cursor:pointer;white-space:nowrap;transform:none;transition:background-color .32s var(--curve),color .32s var(--curve),border-color .32s var(--curve),scale .18s var(--curve),opacity .58s var(--curve) var(--wait,0ms),translate .74s var(--curve) var(--wait,0ms)}
+body .cta.menu{min-height:44px;padding:0 22px;font-size:15px}
+body .cta:is(:hover,:focus-visible,.hover):not(:disabled){background:var(--over);color:var(--ink-over);border-color:transparent}
+.cta:focus-visible,.direction:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+main .cta:focus-visible,.reverse .cta:focus-visible{outline-color:white}
+.cta:active:not(:disabled){scale:.97}.cta:disabled{opacity:.42;cursor:default}
+@media(min-width:1261px){body main header{padding-inline:var(--edge)}}
+@media(min-width:1101px){body.b aside#areas{padding-inline:var(--edge);grid-template-columns:33.333333% 1fr}}
+@media(max-width:1100px){:root{--edge:3vw;--gap:20px}body main header,body.b aside#areas{padding-inline:var(--edge)}body .cta.menu{font-size:14px;padding-inline:14px}}
+@media(max-width:680px){:root{--edge:20px;--gap:16px}body .cta{min-height:50px;padding-inline:20px;font-size:15px}body .cta.menu{min-height:44px;padding-inline:12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){body .cta{transition:none}}
+.lightrow .cta:focus-visible{outline-color:white}
+/* Основное действие формы */
+.submit,form :is(button:not([type]),[type=submit]){--bg:var(--blue);--fg:white;--over:var(--black);--ink-over:white}
+body form .cta.submit,body .cta.submit{width:100%;min-height:60px;font-weight:600}
+form :is(input,select,textarea){accent-color:var(--blue)}
