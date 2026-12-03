@@ -1,0 +1,49 @@
+@media(max-width:700px) and (orientation:portrait){
+main .copy{align-items:flex-start}
+main .copy h1,main .copy p{align-self:flex-start;text-align:left}
+main .copy .actions{padding-left:0;align-items:flex-start}
+main .meter{left:var(--edge)}
+}
+@media(max-aspect-ratio:1/1) and (max-width:1024px){
+main .copy{align-items:flex-start;display:flex;flex-direction:column;margin-top:clamp(84px,20svh,240px);min-height:calc(60svh - clamp(84px,20svh,240px) + 56px)}
+main .copy h1{font-size:min(5.25vw,4.55svh);text-align:left}
+main .copy p{max-width:min(36ch,62vw);font-size:clamp(13px,1.85svh,17px);line-height:1.46;margin:20px 0 0;text-align:left;text-wrap:pretty}
+main .copy .actions{margin-top:auto;padding-top:24px}
+}
+@media(max-width:480px) and (orientation:portrait){
+main .copy h1{font-size:5.95vw}
+main .copy p{max-width:min(33ch,70vw);font-size:clamp(13px,1.7svh,15px)}
+}
+@media(max-height:680px) and (orientation:portrait){main .copy{margin-top:15svh;min-height:calc(45svh + 52px)}main .copy p{margin-top:14px}main .copy .actions{padding-top:16px}}
+.rhythm{display:none}
+@media(min-width:600px) and (max-aspect-ratio:1/1),(min-width:1101px){
+main .copy p{max-width:none;width:fit-content;font-size:min(2.12vw,1.85svh,18px)}
+.rhythm{display:inline}
+}
+@media(min-width:1101px) and (orientation:landscape){main .copy p{font-size:min(1.27vw,20px)}}
+@media(min-width:481px) and (max-width:1024px) and (max-aspect-ratio:1/1){main .copy h1{font-size:5.95vw}}
+@media(max-width:700px) and (orientation:portrait){
+main .meter{height:min(10svh,84px,calc(100svh - var(--copy-end) - 54px));bottom:auto;opacity:calc(var(--menu-opacity) * clamp(0, (0.31 - var(--progress,0)) * 10, 1))}
+}
+
+main header nav a{transition:opacity .28s ease}
+main header nav a:is(:hover,:focus-visible,:active){opacity:.52;outline:none;text-decoration:none;background:none}
+#menuBox a:not(.btn){transition:color .28s ease}
+@media(max-width:375px){main header{gap:7px}main header .book{padding-inline:9px}main header .logo{max-width:95px}}
+.story main{z-index:8}
+body main header{position:fixed;opacity:1;transition:padding .4s,background-color .4s;inset:0 0 auto;padding-inline:var(--edge)}
+body.scrolled main header{padding-block:10px;background:#fff}
+body.scrolled:has(#menuBox[open]) main header{background:transparent}
+body.scrolled:has(#menuBox[open]) main header:before{content:"";position:absolute;inset:0 0 0 clamp(540px,48vw,100vw);background:white;z-index:-1}
+@media(max-width:760px){body.scrolled:has(#menuBox[open]) main header:before{display:none}}
+@media(max-height:480px) and (orientation:landscape){
+body main header{padding-block:4px}
+main .copy{margin-top:48px}
+main .copy h1{font-size:min(3.55vw,6.7svh)}
+main .copy p{font-size:clamp(11px,3.5svh,14px);line-height:1.28;max-width:52vw;margin:8px 0}
+main .actions .btn{min-height:40px;padding:9px 14px}
+}
+@media(max-height:300px) and (orientation:landscape){main .copy h1{font-size:6svh}main .copy p{font-size:10px;line-height:1.18;margin:5px 0}}
+body #areas{isolation:isolate;position:relative;z-index:0}
+body:has(#menuBox[open]) .story main{z-index:10}
+@media(max-height:480px) and (orientation:landscape){main .copy p{max-width:44vw}main .copy h1{font-size:min(3.45vw,6.4svh)}}
