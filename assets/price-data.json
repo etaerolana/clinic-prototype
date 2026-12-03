@@ -1,0 +1,71 @@
+[
+  {
+    "group": "face",
+    "service": "blepharoplasty",
+    "title": "Верхняя блефаропластика",
+    "amount": "90 000 ₽"
+  },
+  {
+    "group": "face",
+    "service": "blepharoplasty",
+    "title": "Нижняя блефаропластика",
+    "amount": "99 000 ₽"
+  },
+  {
+    "group": "face",
+    "service": "blepharoplasty",
+    "title": "Верхняя и нижняя блефаропластика",
+    "amount": "159 000 ₽"
+  },
+  {
+    "group": "face",
+    "service": "forehead-lift",
+    "title": "Эндоскопическая подтяжка лба",
+    "amount": "343 000 ₽"
+  },
+  {
+    "group": "breast",
+    "service": "breast-augmentation",
+    "title": "Увеличение молочных желёз",
+    "amount": "351 000 ₽",
+    "note": "С учётом имплантов"
+  },
+  {
+    "group": "breast",
+    "service": "breast-lift",
+    "title": "Подтяжка молочных желёз",
+    "amount": "383 000 ₽"
+  },
+  {
+    "group": "breast",
+    "service": "breast-reduction",
+    "title": "Редукционная маммопластика",
+    "amount": "403 000 ₽",
+    "note": "Уменьшение молочных желёз"
+  },
+  {
+    "group": "breast",
+    "service": "breast-lift",
+    "title": "Подтяжка молочных желёз с использованием имплантов",
+    "amount": "523 000 ₽"
+  },
+  {
+    "group": "body",
+    "service": "abdominoplasty",
+    "title": "Абдоминопластика",
+    "amount": "470 000 ₽"
+  },
+  {
+    "group": "body",
+    "service": "abdominoplasty",
+    "title": "Миниабдоминопластика",
+    "amount": "291 000 ₽"
+  },
+  {
+    "group": "body",
+    "service": "liposuction",
+    "title": "Липосакция",
+    "amount": "от 121 000 ₽",
+    "note": "За одну зону. Каждая дополнительная зона +50 000 ₽"
+  }
+]

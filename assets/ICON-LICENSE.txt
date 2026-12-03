@@ -1,0 +1,5 @@
+Social icons adapted from Font Awesome Free 6.7.2, Fonticons, Inc.
+https://fontawesome.com/license/free
+Icons: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Sources: https://github.com/FortAwesome/Font-Awesome/tree/6.x/svgs/brands
+Telegram: original geometry, square crop. WhatsApp: original outer silhouette and handset, filled negative-space variant, square crop.

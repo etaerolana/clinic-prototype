@@ -7,7 +7,6 @@
   "category/other": "services/other/",
   "service/blepharoplasty": "services/blepharoplasty/",
   "service/facelift": "services/facelift/",
-  "service/rhinoplasty": "services/rhinoplasty/",
   "service/otoplasty": "services/otoplasty/",
   "service/breast-augmentation": "services/breast-augmentation/",
   "service/breast-lift": "services/breast-lift/",
@@ -35,5 +34,14 @@
   "received/general": "consultation/received/",
   "booking/general": "consultation/confirmation/",
   "visit/general": "consultation/confirmed/",
-  "service/bleph": "services/blepharoplasty/"
+  "service/bleph": "services/blepharoplasty/",
+  "service/forehead-lift": "services/forehead-lift/",
+  "blog": "blog/",
+  "documents/credentials": "documents/credentials/",
+  "article/breast-augmentation-consultation": "articles/breast-augmentation-consultation/",
+  "article/blepharoplasty-questions": "articles/blepharoplasty-questions/",
+  "article/breastfeeding-and-implants": "articles/breastfeeding-and-implants/",
+  "article/breast-shape-after-pregnancy": "articles/breast-shape-after-pregnancy/",
+  "article/breast-lift-without-implants": "articles/breast-lift-without-implants/",
+  "article/abdominoplasty-and-breast-lift": "articles/abdominoplasty-and-breast-lift/"
 }

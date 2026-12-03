@@ -1,0 +1,2 @@
+/* Keep words intact; short Russian prefixes bind through typography.js. */
+html[lang=ru] :is(h1,h2,h3,h4,p,li,dt,dd,summary,a,button,label){hyphens:none;word-break:normal;overflow-wrap:normal}
