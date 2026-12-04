@@ -12,22 +12,27 @@ for (const link of bar.querySelectorAll("nav a:not(:first-child)"))
 const groups = [...catalog.children];
 groups.forEach((group, i) => {
   const b = document.createElement("button");
-  b.textContent = group.firstElementChild.textContent;
+  b.textContent = group.querySelector(".menu-category:not(.menu-all)").textContent;
   b.setAttribute("aria-expanded", "false");
-  cats.append(b);
+  const cell = document.createElement("div");
+  cell.className = "drawer-category";
+  const panel = document.createElement("div");
+  panel.className = "drawer-operation-panel";
+  panel.id = "drawer-operations-" + i;
+  panel.inert = true;
+  b.setAttribute("aria-controls", panel.id);
+
+  const list = group.querySelector(".menu-subservices").cloneNode(true);
+  list.removeAttribute("id");
+  list.className = "operations";
+  panel.append(list);
+  cell.append(b, panel);
+  cats.append(cell);
   b.onclick = () => {
     const open = b.getAttribute("aria-expanded") === "false";
-    cats.querySelector(".operations")?.remove();
-    const buttons = [...cats.querySelectorAll("button")];
-    buttons.forEach((x) =>
-      x.setAttribute("aria-expanded", String(open && x === b)),
-    );
-    if (open) {
-      const list = group.lastElementChild.cloneNode(true);
-      list.removeAttribute("id");
-      list.className = "operations";
-      buttons[i | 1].after(list);
-    }
+    b.setAttribute("aria-expanded", String(open));
+    panel.inert = !open;
+    panel.classList.toggle("expanded", open);
   };
 });
 const services = document.querySelector("#areas");
