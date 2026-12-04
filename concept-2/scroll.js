@@ -12,7 +12,7 @@ function load(){
   const n=queue.shift()
   if(frames.has(n))continue
   const im=new Image();frames.set(n,im);active++
-  im.src='wide/'+n+'.webp'
+  im.src=(w<=h?'mobile/':'wide/')+n+'.webp'
   im.decode().then(()=>{if(frames.get(n)===im){ready.add(n);tick()}}).catch(()=>{frames.delete(n)}).finally(()=>{active--;load()})
  }
 }
@@ -49,12 +49,14 @@ function paint(time){
  playing+=(goal-playing)*(1-Math.exp(-dt/75))
  if(Math.abs(goal-playing)<.0004)playing=goal
  const target=Math.round(playing*96),delta=target-shown
- const step=Math.sign(delta)*Math.min(Math.abs(delta),Math.abs(delta)>18?4:Math.abs(delta)>6?2:1)
+ const step=Math.sign(delta)*Math.min(Math.abs(delta),Math.abs(delta)>18?6:Math.abs(delta)>6?3:1)
  const next=reduce.matches||scrollY>=story.offsetHeight?Math.round(pos*96):shown+step
  if(next!==shown||dirty||!frames.size){
   direction=Math.sign(next-shown)||direction
   schedule(next)
-  if(ready.has(next)){render(next);if(next!==target&&next!==Math.round(pos*96))tick()}
+  const available=[...ready].filter(k=>delta>0?k>shown&&k<=target:k<shown&&k>=target)
+  const frame=ready.has(next)?next:available.sort((a,b)=>Math.abs(a-next)-Math.abs(b-next))[0]
+  if(frame!==undefined){render(frame);if(frame!==target)tick()}
  }
  copy.style.setProperty('--alpha',w<=h?Math.max(0,1-playing*4):1)
  if(!menu.open)copy.inert=w<=h&&playing>=.25
@@ -62,8 +64,8 @@ function paint(time){
  if(playing!==goal)tick()
 }
 function fit(){
- w=hero.clientWidth;h=hero.clientHeight;range=Math.max(1,story.offsetHeight-h)
- const scale=Math.min(devicePixelRatio,1080/h)
+ const portrait=w<=h;w=hero.clientWidth;h=hero.clientHeight;if(portrait!==(w<=h)){frames.clear();ready.clear();}range=Math.max(1,story.offsetHeight-h)
+ const scale=Math.min(devicePixelRatio,(w<=h?720:1080)/h)
  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
  poster.style.setProperty('--frame-w',h*1.79+'px')
  poster.style.setProperty('--offset',-Math.max(0,.515*h*1.79-.80*w)+'px')

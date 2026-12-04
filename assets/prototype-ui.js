@@ -117,3 +117,19 @@ if(documentsLayout){
 }
 
 })();
+
+if (header && window.visualViewport) {
+  const viewport = window.visualViewport;
+  let viewportFrame = 0;
+  const syncVisibleHeader = () => {
+    viewportFrame = 0;
+    header.style.setProperty('--visible-header-top', Math.max(0, viewport.offsetTop) + 'px');
+  };
+  const updateVisibleHeader = () => {
+    if (!viewportFrame) viewportFrame = requestAnimationFrame(syncVisibleHeader);
+  };
+  viewport.addEventListener('resize', updateVisibleHeader);
+  viewport.addEventListener('scroll', updateVisibleHeader, { passive: true });
+  window.addEventListener('scroll', updateVisibleHeader, { passive: true });
+  syncVisibleHeader();
+}

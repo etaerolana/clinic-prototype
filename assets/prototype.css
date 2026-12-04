@@ -14,7 +14,7 @@ body :is(button,.button){border:0!important;border-radius:999px;box-shadow:none!
 body .social-icons a{border:0!important}
 body .callback .form-field+:is(.form-field,.attachment-field){margin-top:0}
 body .callback .form-field :is(input[type=text],input[type=tel],select,textarea){border:0!important;border-radius:4px;background:var(--surface);padding:16px 18px;min-height:56px;height:auto;width:100%;margin:0;box-shadow:none}
-body .callback .form-field :is(input,textarea,select):focus{background:#e8e8e8;outline:2px solid #aaa;outline-offset:2px;box-shadow:none}
+body .callback .form-field :is(input,textarea,select):focus{background:#e8e8e8;outline:none;box-shadow:none}
 body .callback .consent-label{margin:0;display:flex;align-items:flex-start;gap:12px}
 body .callback .consent-label input[type=checkbox]{appearance:none;flex:0 0 22px;min-width:22px;width:22px;height:22px;min-height:22px;max-height:22px;margin:3px 0 0;padding:0;border:0;background:var(--panel);border-radius:4px;position:relative}
 body .callback .consent-label input[type=checkbox]:checked{background:#555}
@@ -510,3 +510,21 @@ body .primary-header .menu-extra>.button{width:auto;min-width:0;padding-inline:1
  body .primary-header .menu-extra{margin-top:24px;padding-top:20px}
 }
 @media(max-width:359px){body .primary-header .menu-pages>a,body .primary-header .menu-category{min-height:68px;padding:10px}}
+
+/* Keep the pinned header at the visible top as the mobile toolbar moves. */
+@media (max-width: 1023px) {
+  body header.is-pinned {
+    top: var(--visible-header-top, 0px);
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  body header.is-pinned::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--visible-header-top, 0px)) 0 100%;
+    background: inherit;
+    pointer-events: none;
+  }
+}

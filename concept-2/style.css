@@ -67,7 +67,7 @@ header button,.top button{width:44px;height:44px}
 #menuBox #sub a{font-size:16px;margin:0;font-weight:550;letter-spacing:-.03em}
 #menuBox a:not(.btn):hover{color:#ccc;transform:none}
 #menuBox footer{font-size:14px;padding-bottom:0;gap:12px}
-#menuBox :focus-visible{outline:none;text-decoration:underline}
+#menuBox :focus-visible{outline:none;text-decoration:none;opacity:.72}
 @media(max-width:760px){#menuBox{width:100%;padding:18px 5vw}.top b{font-size:14px;max-width:104px}#menuBox .top{gap:12px}#menuBox .btn,.top button{font-size:12px;min-height:44px;height:44px;padding:0 12px}.top button{width:44px;padding:0}#links a{margin-left:auto;font-size:clamp(22px,6.6vw,34px)}#menuBox small:first-child{text-align:right}#menuBox #sub a{font-size:14px}#menuBox footer{font-size:12px}#menuBox .columns{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){#menuBox[open]{animation:none}}
 #menuBox[open]{animation:none;transition:opacity .48s cubic-bezier(.22,.61,.36,1)}
@@ -196,3 +196,30 @@ main .meter,main header nav{opacity:var(--menu-opacity)}
 main .copy{opacity:var(--menu-opacity)}
 @media(max-aspect-ratio:1/1){main .copy{opacity:calc(var(--menu-opacity) * var(--alpha,1))}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
+
+@media(max-width:760px), (max-height:560px){
+ #menuBox[open]{box-sizing:border-box;height:100dvh;max-height:100dvh;margin:0;padding:64px 5vw max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+ #menuBox .columns{margin:auto 0;padding:8px 0;flex-shrink:0}
+ #menuBox small{margin-bottom:5px}
+ #menuBox #links{margin-bottom:12px}
+ #menuBox #links a{font-size:clamp(16px,min(5.5vw,4dvh),24px);line-height:1.2}
+ #menuBox #sub{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+ #menuBox #sub a{font-size:clamp(13px,3.8vw,16px);line-height:1.2;letter-spacing:normal}
+ #menuBox footer{flex-shrink:0;font-size:12px;gap:5px 12px}
+ #menuBox .details{line-height:1.3}
+}
+@media(max-height:460px){
+ #menuBox[open]{top:0;bottom:auto;padding-top:50px}
+ #menuBox .columns{padding:5px 0}
+ #menuBox #links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-bottom:8px}
+ #menuBox #links a{font-size:clamp(14px,4dvh,18px)}
+ #menuBox #sub a{margin:0}
+ #menuBox footer{padding-top:7px;padding-bottom:0}
+}
+@media(max-height:460px){
+ #menuBox[open]{inset:0 auto auto 0;padding-top:46px}
+ #menuBox .columns{margin:0;padding:4px 0}
+ #menuBox footer{margin-top:auto}
+ #menuBox footer .btn{min-height:32px;height:32px}
+}
+@media(max-height:460px){#menuBox #links a,#menuBox #sub a{min-height:0;padding-block:0}#menuBox .details{margin:0}#menuBox footer{gap:4px 10px}#menuBox[open]{padding-bottom:6px}}
