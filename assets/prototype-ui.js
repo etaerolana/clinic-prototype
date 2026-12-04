@@ -14,6 +14,15 @@ function prepare(root=document){
 window.ClinicUI={prepare};prepare();
 const header=document.querySelector('header'),menu=document.getElementById('mainNav'),menuButton=document.querySelector('.menu-toggle');
 const motionEase='cubic-bezier(.22,1,.36,1)';
+document.querySelectorAll('.reviews-carousel').forEach(carousel=>{
+ const track=carousel.querySelector('.reviews-track'),cards=[...track.children],controls=carousel.querySelector('.reviews-navigation'),previous=controls.querySelector('[data-review-step="-1"]'),next=controls.querySelector('[data-review-step="1"]'),status=carousel.querySelector('.reviews-status');
+ controls.hidden=false;
+ const update=()=>{const max=track.scrollWidth-track.clientWidth;previous.disabled=track.scrollLeft<2;next.disabled=track.scrollLeft>=max-2;const step=cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);const first=Math.round(track.scrollLeft/step)+1,visible=Math.max(1,Math.round(track.clientWidth/step));status.textContent='Отзывы '+first+'–'+Math.min(cards.length,first+visible-1)+' из '+cards.length};
+ const move=direction=>{const gap=parseFloat(getComputedStyle(track).columnGap),step=cards[0].getBoundingClientRect().width+gap,pages=Math.max(1,Math.round(track.clientWidth/step)),start=Math.round(track.scrollLeft/step);track.scrollTo({left:Math.max(0,Math.min(cards.length-pages,start+direction))*step,behavior:reduced.matches?'instant':'smooth'})};
+ controls.addEventListener('click',event=>{const button=event.target.closest('[data-review-step]');if(button)move(Number(button.dataset.reviewStep))});
+ track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',event=>{if(event.target!==track)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1)}});
+ new ResizeObserver(update).observe(track);update();
+});
 window.ClinicMotion={enter:(el,distance=4)=>{if(!reduced.matches)el.animate([{opacity:0,transform:'translateY('+distance+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:motionEase})}};
 document.addEventListener('pointerdown',()=>document.documentElement.dataset.inputMethod='pointer',true);
 document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.dataset.inputMethod='keyboard'},true);
@@ -133,3 +142,4 @@ if (header && window.visualViewport) {
   window.addEventListener('scroll', updateVisibleHeader, { passive: true });
   syncVisibleHeader();
 }
+
